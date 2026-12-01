@@ -25,7 +25,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     const verifySession = async () => {
       const user = await getAuthMe();
       if (!active) return;
-      if (!user || (user.role !== "admin" && user.role !== "doctor" && user.role !== "receptionist")) {
+      if (!user || (user.role !== "super-admin" && user.role !== "admin" && user.role !== "doctor" && user.role !== "receptionist")) {
         router.push("/admin/login");
         return;
       }
@@ -34,6 +34,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       if (user.email) localStorage.setItem("admin_email", user.email);
       if (user.role === "receptionist" && pathname !== "/admin/appointments" && pathname !== "/admin/sessions" && pathname !== "/admin/profile") {
         router.replace("/admin/appointments");
+        return;
+      }
+      if (pathname.startsWith("/admin/users") && user.role !== "super-admin") {
+        router.replace("/admin/dashboard");
         return;
       }
       setIsAuthenticated(true);

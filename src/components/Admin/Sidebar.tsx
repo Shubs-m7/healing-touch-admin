@@ -78,6 +78,7 @@ export default function Sidebar({
   }, []);
 
   const isReceptionist = role === "receptionist";
+  const isSuperAdmin = role === "super-admin";
 
   useEffect(() => {
     setIsWaffleOpen(false);
@@ -154,6 +155,9 @@ export default function Sidebar({
             { href: "/admin/content-master", label: "Website Content", shortLabel: "Content", icon: Globe },
             { href: "/admin/pricing-master", label: "Pricing & Packages", shortLabel: "Pricing", icon: Tags },
             { href: "/admin/theme-master", label: "Theme & Branding", shortLabel: "Theme", icon: Palette },
+            ...(isSuperAdmin
+              ? [{ href: "/admin/users", label: "Staff Users", shortLabel: "Users", icon: Users }]
+              : []),
             { href: "/admin/profile", label: "My Profile", shortLabel: "Profile", icon: Users },
           ]
         }

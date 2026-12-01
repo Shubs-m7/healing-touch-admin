@@ -541,30 +541,46 @@ export default function PatientDetails() {
                   Therapy Package & Session Log
                 </h4>
                 <div className="bg-card p-3.5 rounded-xl border border-border/70 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <span className="font-bold text-foreground text-sm block">
-                        {selectedPatientForChart.activePackage?.title || selectedPatientForChart.program || "Standard Consultation"}
-                      </span>
-                      <span className="text-muted-foreground text-[11px]">
-                        Session Format: {
-                          selectedPatientForChart.activePackage?.sessionType === 'online'
-                            ? 'Online Tele-Consultation'
-                            : selectedPatientForChart.activePackage?.sessionType === 'home_visit'
-                            ? 'In-Person Home Visit'
-                            : 'In-Person Clinic Visit'
-                        }
-                      </span>
+                  {selectedPatientForChart.activePackage?.packageName && selectedPatientForChart.activePackage?.title ? (
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <span className="font-bold text-foreground text-sm block">
+                          {selectedPatientForChart.activePackage.title}
+                        </span>
+                        <span className="text-muted-foreground text-[11px]">
+                          Session Format: {
+                            selectedPatientForChart.activePackage.sessionType === 'online'
+                              ? 'Online Tele-Consultation'
+                              : selectedPatientForChart.activePackage.sessionType === 'home_visit'
+                              ? 'In-Person Home Visit'
+                              : 'In-Person Clinic Visit'
+                          }
+                        </span>
+                      </div>
+                      <div className="text-right">
+                        <span className="font-extrabold text-foreground text-sm block">
+                          ₹{selectedPatientForChart.activePackage.totalAmount || 0}
+                        </span>
+                        <Badge variant="outline" className="text-[10px] text-emerald-700 border-emerald-500/30 bg-emerald-500/10 font-bold">
+                          {selectedPatientForChart.activePackage.paymentStatus?.toUpperCase() || "PENDING"}
+                        </Badge>
+                      </div>
                     </div>
-                    <div className="text-right">
-                      <span className="font-extrabold text-foreground text-sm block">
-                        ₹{selectedPatientForChart.activePackage?.totalAmount || selectedPatientForChart.initialConsultation?.paymentAmount || 750}
-                      </span>
-                      <Badge variant="outline" className="text-[10px] text-emerald-700 border-emerald-500/30 bg-emerald-500/10 font-bold">
-                        {selectedPatientForChart.activePackage?.paymentStatus?.toUpperCase() || "PAID"}
+                  ) : (
+                    <div className="flex items-center justify-between gap-3 py-1">
+                      <div>
+                        <span className="font-bold text-foreground text-sm block">
+                          No Care Package Selected Yet
+                        </span>
+                        <span className="text-muted-foreground text-[11px]">
+                          Patient has not chosen a therapy package or payment mode yet.
+                        </span>
+                      </div>
+                      <Badge variant="outline" className="text-[10px] text-amber-700 border-amber-500/30 bg-amber-500/10 font-bold shrink-0">
+                        NOT SELECTED
                       </Badge>
                     </div>
-                  </div>
+                  )}
 
                   {/* SESSIONS BREAKDOWN */}
                   {selectedPatientForChart.sessions && selectedPatientForChart.sessions.length > 0 ? (

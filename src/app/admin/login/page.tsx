@@ -33,7 +33,7 @@ export default function LoginPage() {
     let active = true;
     getAuthMe().then((user) => {
       if (!active) return;
-      if (user && (user.role === "admin" || user.role === "doctor" || user.role === "receptionist")) {
+      if (user && (user.role === "super-admin" || user.role === "admin" || user.role === "doctor" || user.role === "receptionist")) {
         if (user.role === "receptionist") {
           router.push("/admin/appointments");
         } else {

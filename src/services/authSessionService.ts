@@ -132,3 +132,74 @@ export const confirmPasswordChange = async (otp: string, newPassword: string): P
   if (!res.ok) throw new Error(data.message || "Failed to change password");
   return data.message;
 };
+
+export interface StaffUserItem {
+  _id: string;
+  email: string;
+  name: string;
+  role: "super-admin" | "doctor" | "receptionist";
+  phone?: string;
+  title?: string;
+  specialization?: string;
+  createdAt?: string;
+}
+
+export const listStaffUsers = async (): Promise<StaffUserItem[]> => {
+  const res = await fetch(`${API_URL}/auth/users`, {
+    method: "GET",
+    credentials: "include",
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || "Failed to load staff users");
+  return data.users || [];
+};
+
+export const createStaffUser = async (payload: {
+  email: string;
+  password: string;
+  name: string;
+  role: "super-admin" | "doctor" | "receptionist";
+  phone?: string;
+  title?: string;
+  specialization?: string;
+}): Promise<StaffUserItem> => {
+  const res = await fetch(`${API_URL}/auth/users`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || "Failed to create staff user");
+  return data.user;
+};
+
+export const updateStaffUser = async (
+  id: string,
+  payload: {
+    name?: string;
+    role?: "super-admin" | "doctor" | "receptionist";
+    phone?: string;
+    title?: string;
+    specialization?: string;
+  }
+): Promise<StaffUserItem> => {
+  const res = await fetch(`${API_URL}/auth/users/${id}`, {
+    method: "PATCH",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || "Failed to update staff user");
+  return data.user;
+};
+
+export const deleteStaffUser = async (id: string): Promise<void> => {
+  const res = await fetch(`${API_URL}/auth/users/${id}`, {
+    method: "DELETE",
+    credentials: "include",
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || "Failed to delete staff user");
+};

@@ -75,11 +75,13 @@ export default function AdminTopBar({ onLogout }: AdminTopBarProps) {
     if (pathname.includes("/admin/sessions")) return "Session Check-in & Therapy Log";
     if (pathname.includes("/admin/payments")) return "Financial Ledger & Collections";
     if (pathname.includes("/admin/analytics")) return "Clinic Performance Analytics";
+    if (pathname.includes("/admin/users")) return "Super-Admin User Management";
     if (pathname.includes("/admin/profile")) return "Staff Profile & 2FA Security";
     return "Executive Clinic Dashboard";
   };
 
   const isReceptionist = role === "receptionist";
+  const isSuperAdmin = role === "super-admin";
 
   return (
     <header className="hidden md:flex items-center justify-between px-6 py-3.5 bg-card/80 backdrop-blur-md border-b border-border/70 sticky top-0 z-30 shadow-2xs">
@@ -104,12 +106,6 @@ export default function AdminTopBar({ onLogout }: AdminTopBarProps) {
           <span className="tabular-nums">{currentTime || "Live Clinic Time"}</span>
         </div>
 
-        {/* Live Status Pill */}
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 text-xs font-semibold border border-emerald-500/20">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>Live Desk Active</span>
-        </div>
-
         {/* Staff Role Badge (links to Profile) */}
         <Link
           href="/admin/profile"
@@ -124,7 +120,7 @@ export default function AdminTopBar({ onLogout }: AdminTopBarProps) {
               {(staffName && staffName !== "Clinic Staff") ? staffName : (isReceptionist ? "Front Desk" : "Doctor")}
             </span>
             <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">
-              {isReceptionist ? "Receptionist" : "Doctor"}
+              {isSuperAdmin ? "Super Admin" : isReceptionist ? "Receptionist" : "Doctor"}
             </span>
           </div>
         </Link>
